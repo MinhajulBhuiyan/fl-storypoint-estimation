@@ -1,0 +1,94 @@
+.tooltip-wrapper {
+  position: relative;
+  display: inline-block;
+  z-index: 10000;
+}
+
+.tooltip-trigger {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.tooltip-content {
+  position: fixed;
+  background: #1f2937;
+  color: white;
+  padding: 14px 18px;
+  border-radius: 10px;
+  box-shadow: 0 14px 50px rgba(0, 0, 0, 0.7);
+  z-index: 99999;
+  min-width: 320px;
+  max-width: 450px;
+  border: 1px solid #4b5563;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: normal;
+  word-wrap: break-word;
+  pointer-events: auto;
+  animation: slideUp 0.2s ease-out;
+}
+
+.tooltip-content::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-bottom: 10px solid #1f2937;
+}
+
+.tooltip-text {
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+  font-weight: 400;
+  color: #e5e7eb;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive positioning for edge cases */
+@media (max-width: 768px) {
+  .tooltip-content {
+    position: fixed;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    max-width: 85vw;
+  }
+  
+  .tooltip-content::before {
+    display: none;
+  }
+}
+
+/* Responsive positioning for edge cases */
+@media (max-width: 768px) {
+  .tooltip-content {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin-top: 0;
+    max-width: 90vw;
+  }
+  
+  .tooltip-content::before {
+    display: none;
+  }
+}
